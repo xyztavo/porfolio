@@ -141,18 +141,13 @@ body {
 }
 
 /* Animation helpers — dramatic staggered intro */
-.animate-badge {
-  opacity: 0;
-  animation: fadeBlurUp 0.8s ease-out 0.2s forwards;
-}
 .animate-greeting {
   opacity: 0;
   animation: fadeBlurUp 0.95s ease-out 0.7s forwards;
 }
 .animate-name {
   opacity: 0;
-  animation: nameReveal 1.15s cubic-bezier(0.22, 1, 0.36, 1) 1.45s forwards,
-    glowPulse 3.2s ease-in-out 1.45s infinite;
+  animation: nameReveal 1.15s cubic-bezier(0.22, 1, 0.36, 1) 1.45s forwards;
 }
 .animate-subtitle {
   opacity: 0;
@@ -161,10 +156,6 @@ body {
 .animate-button {
   opacity: 0;
   animation: fadeBlurUp 0.95s ease-out 3.1s forwards;
-}
-.animate-stats {
-  opacity: 0;
-  animation: fadeBlurUp 0.95s ease-out 3.75s forwards;
 }
 .animate-logo {
   opacity: 0;
@@ -217,12 +208,10 @@ body {
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
-  .animate-badge,
   .animate-greeting,
   .animate-name,
   .animate-subtitle,
   .animate-button,
-  .animate-stats,
   .animate-logo,
   .animate-nav-delayed,
   .animate-fade-in,
