@@ -160,10 +160,9 @@ export const siteConfig = {
     {
       title: "yt-downloader",
       description:
-        "Minimal browser YouTube downloader: MP4 without re-encoding and MP3, powered by yt-dlp on Pyodide and ffmpeg.wasm.",
-      tags: ["TypeScript", "Pyodide", "ffmpeg.wasm", "Cloudflare"],
+        "Self-hosted YouTube downloader: a single local Go binary with the web UI embedded that runs native yt-dlp and ffmpeg for MP4 without re-encoding, MP3/M4A and parallel playlist downloads.",
+      tags: ["Golang", "TypeScript", "yt-dlp", "ffmpeg"],
       github: "https://github.com/xyztavo/yt-downloader",
-      liveUrl: "https://xyztavo.github.io/yt-downloader/",
     },
   ],
 
