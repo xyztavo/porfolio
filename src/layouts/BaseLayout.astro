@@ -7,12 +7,14 @@ interface Props {
   title?: string;
   description?: string;
   currentPage?: "home" | "work" | "experiences" | "about" | "skills";
+  delayNav?: boolean;
 }
 
 const {
   title = siteConfig.metadata.title,
   description = siteConfig.metadata.description,
   currentPage = "home",
+  delayNav = currentPage === "home",
 } = Astro.props;
 
 const canonical = new URL(Astro.url.pathname, siteConfig.metadata.url).href;
@@ -56,6 +58,6 @@ const ogImage = new URL(siteConfig.personal.profileImage, siteConfig.metadata.ur
     <main class="relative z-10">
       <slot />
     </main>
-    <BottomNav currentPage={currentPage} />
+    <BottomNav currentPage={currentPage} delayed={delayNav} />
   </body>
 </html>

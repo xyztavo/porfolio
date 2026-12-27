@@ -14,7 +14,7 @@ export const siteConfig = {
     profileImage: "/profile.png",
     bio: [
       "I'm Gustavo Luna, a Full Stack Developer passionate about building products from end to end — APIs, infrastructure and interfaces that feel fast and polished. Currently based in São Paulo, Brazil.",
-      "Today I'm focused on Lunai, an open ecosystem of apps and tools that live under lunai.monster: an AI personal trainer, browser games, emulators and creative utilities.",
+      "Today I'm focused on Lunai and Ulinked — an ecosystem of apps and tools under lunai.monster: an AI personal trainer, my link-in-bio hub powered by uMimic, developer tools and creative experiments.",
       "When I'm not coding, I'm exploring new technologies, contributing to open-source projects and continuously sharpening my craft.",
     ],
     areasOfInterest: [
@@ -115,9 +115,31 @@ export const siteConfig = {
       description:
         "AI personal trainer that builds personalized workouts and nutrition plans, tracks your progress and takes Pix payments. Web app, Android app and API.",
       tags: ["Golang", "Next.js", "PostgreSQL", "Android", "AI"],
-      github: "https://github.com/xyztavo/lunai",
       liveUrl: "https://lunai.monster",
       featured: true,
+    },
+    {
+      title: "Ulinked",
+      description:
+        "My link-in-bio hub and the home of everything I build: Discord presence, gallery, blog, AI chat, games hub and phone-as-controller experiments.",
+      tags: ["Next.js", "TypeScript", "Tailwind", "HeroUI", "Lanyard"],
+      github: "https://github.com/xyztavo/ulinked",
+      liveUrl: "https://ustav.lunai.monster",
+      featured: true,
+    },
+    {
+      title: "uMimic",
+      description:
+        "Go API that powers Ulinked's AI chat: personalized bots via OpenRouter with message history, custom personalities and a WebSocket relay that turns your phone into a controller.",
+      tags: ["Golang", "Chi", "OpenRouter", "WebSockets"],
+      github: "https://github.com/xyztavo/umimic",
+    },
+    {
+      title: "Lunar Stack",
+      description:
+        "Opinionated Go monolith starter: templ, Tailwind and Alpine.js on the front, SQLite/Turso, Atlas migrations and sqlc on the back. Fast builds and great DX.",
+      tags: ["Golang", "templ", "Tailwind", "SQLite", "Atlas"],
+      github: "https://github.com/lunai-monster/lunar-stack",
     },
     {
       title: "Chartools",
@@ -134,39 +156,21 @@ export const siteConfig = {
       tags: ["JavaScript", "Web Audio", "Cloudflare Workers"],
       github: "https://github.com/xyztavo/quaver-web",
       liveUrl: "https://quaver.lunai.monster",
-      featured: true,
-    },
-    {
-      title: "wosu!",
-      description:
-        "osu! in the browser — a full rhythm game experience hosted as a Cloudflare Worker.",
-      tags: ["TypeScript", "Canvas", "Rhythm Game"],
-      github: "https://github.com/xyztavo/wosu",
-      liveUrl: "https://wosu.lunai.monster",
     },
     {
       title: "Hypno's Lullaby Reboot",
       description:
         "Friday Night Funkin' Poképasta reboot ported to the web with Godot and WebAssembly, running at 1080p with cross-origin isolation headers.",
       tags: ["Godot", "WebAssembly", "Cloudflare Workers"],
-      github: "https://github.com/xyztavo/hypno-play",
       liveUrl: "https://hypno.lunai.monster",
     },
     {
-      title: "Minecraft Webcraft",
+      title: "yt-downloader",
       description:
-        "Minecraft running in the browser, self-hosted under the lunai.monster zone on Cloudflare Workers.",
-      tags: ["TypeScript", "WebGL", "Cloudflare Workers"],
-      github: "https://github.com/xyztavo/webcraft",
-      liveUrl: "https://mine.lunai.monster",
-    },
-    {
-      title: "NDS Web",
-      description:
-        "A Nintendo DS emulator that runs in the browser, with the chore and API served through a dedicated Cloudflare Worker.",
-      tags: ["JavaScript", "WASM", "Emulation", "Cloudflare Workers"],
-      github: "https://github.com/xyztavo/nds",
-      liveUrl: "https://nds.lunai.monster",
+        "Minimal browser YouTube downloader: MP4 without re-encoding and MP3, powered by yt-dlp on Pyodide and ffmpeg.wasm.",
+      tags: ["TypeScript", "Pyodide", "ffmpeg.wasm", "Cloudflare"],
+      github: "https://github.com/xyztavo/yt-downloader",
+      liveUrl: "https://xyztavo.github.io/yt-downloader/",
     },
   ],
 
@@ -256,7 +260,7 @@ export const siteConfig = {
     },
     work: {
       title: "My Work",
-      subtitle: "Products I've built and shipped under lunai.monster",
+      subtitle: "Original products and tools I've built and ship — from Ulinked and uMimic to Lunai and Lunar Stack.",
       ctaText: "View My Journey",
       ctaLink: "/experiences",
     },
@@ -272,7 +276,7 @@ export const siteConfig = {
   metadata: {
     title: "Gustavo Luna — Full Stack Developer",
     description:
-      "Gustavo Luna is a Full Stack Developer building Lunai and a suite of products under lunai.monster. Golang, TypeScript, PostgreSQL, Docker and Cloudflare.",
+      "Gustavo Luna is a Full Stack Developer building Lunai, Ulinked, uMimic and more under lunai.monster. Golang, TypeScript, PostgreSQL, Docker and Cloudflare.",
     author: "Gustavo Luna",
     url: "https://xyztavo.lunai.monster",
   },

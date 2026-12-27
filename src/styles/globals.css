@@ -140,26 +140,35 @@ body {
   }
 }
 
-/* Animation helpers */
+/* Animation helpers — dramatic staggered intro */
+.animate-badge {
+  opacity: 0;
+  animation: fadeBlurUp 0.8s ease-out 0.2s forwards;
+}
 .animate-greeting {
   opacity: 0;
-  animation: fadeBlurUp 0.7s ease-out 0.15s forwards;
+  animation: fadeBlurUp 0.95s ease-out 0.7s forwards;
 }
 .animate-name {
   opacity: 0;
-  animation: fadeUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.35s forwards;
+  animation: nameReveal 1.15s cubic-bezier(0.22, 1, 0.36, 1) 1.45s forwards,
+    glowPulse 3.2s ease-in-out 1.45s infinite;
 }
 .animate-subtitle {
   opacity: 0;
-  animation: fadeBlurUp 0.8s ease-out 0.55s forwards;
+  animation: fadeBlurUp 0.95s ease-out 2.35s forwards;
 }
 .animate-button {
   opacity: 0;
-  animation: fadeBlurUp 0.8s ease-out 0.75s forwards;
+  animation: fadeBlurUp 0.95s ease-out 3.1s forwards;
+}
+.animate-stats {
+  opacity: 0;
+  animation: fadeBlurUp 0.95s ease-out 3.75s forwards;
 }
 .animate-logo {
   opacity: 0;
-  animation: logoFadeBlur 0.9s ease-out 0.95s forwards;
+  animation: logoFadeBlur 1.15s ease-out 4.35s forwards;
 }
 .animate-fade-in {
   animation: fadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
@@ -167,6 +176,25 @@ body {
 .animate-fade-in-delayed {
   animation: fadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
   animation-delay: 0.15s;
+}
+
+@keyframes nameReveal {
+  from {
+    opacity: 0;
+    filter: blur(14px);
+    transform: translateY(28px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Bottom nav delayed reveal on the home page */
+.animate-nav-delayed {
+  opacity: 0;
+  animation: fadeUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) 4.95s forwards;
 }
 
 .text-gradient {
@@ -189,13 +217,17 @@ body {
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+  .animate-badge,
   .animate-greeting,
   .animate-name,
   .animate-subtitle,
   .animate-button,
+  .animate-stats,
   .animate-logo,
+  .animate-nav-delayed,
   .animate-fade-in,
   .animate-fade-in-delayed {
     opacity: 1;
+    animation-delay: 0s !important;
   }
 }
