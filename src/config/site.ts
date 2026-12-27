@@ -83,7 +83,7 @@ export const siteConfig = {
         { name: "Turso", icon: "https://cdn.simpleicons.org/turso/white" },
         { name: "PocketBase", icon: "https://cdn.simpleicons.org/pocketbase/white" },
         { name: "MySQL", icon: "https://cdn.simpleicons.org/mysql/white" },
-        { name: "Object Storage", icon: "https://cdn.simpleicons.org/amazons3/white" },
+        { name: "Object Storage", icon: "/icons/object-storage.svg" },
       ],
     },
     tools: {
@@ -101,7 +101,7 @@ export const siteConfig = {
       items: [
         { name: "Debian VPS", icon: "https://cdn.simpleicons.org/debian/white" },
         { name: "Docker", icon: "https://cdn.simpleicons.org/docker/white" },
-        { name: "Systemd", icon: "https://cdn.simpleicons.org/systemd/white" },
+        { name: "Systemd", icon: "/icons/systemd.svg" },
         { name: "Caddy", icon: "https://cdn.simpleicons.org/caddy/white" },
         { name: "Cloudflare", icon: "https://cdn.simpleicons.org/cloudflare/white" },
       ],
@@ -142,20 +142,18 @@ export const siteConfig = {
       github: "https://github.com/lunai-monster/lunar-stack",
     },
     {
-      title: "Chartools",
-      description:
-        "Two-way converter between osu!mania, Quaver and Friday Night Funkin' charts, plus YouTube to MP3 tooling — right in the browser, with no upload or installation.",
-      tags: ["TypeScript", "Cloudflare Workers", "WebAssembly", "osu!mania"],
-      github: "https://github.com/xyztavo/chartools",
-      liveUrl: "https://chartools.lunai.monster",
-    },
-    {
       title: "Quaver Web",
       description:
         "A browser player for Quaver .qp mapsets in 4K and 7K, with a range-enabled asset proxy running on Cloudflare Workers.",
       tags: ["JavaScript", "Web Audio", "Cloudflare Workers"],
       github: "https://github.com/xyztavo/quaver-web",
       liveUrl: "https://quaver.lunai.monster",
+      related: {
+        title: "Chartools",
+        description: "Two-way converter between osu!mania, Quaver and FNF charts, plus YouTube to MP3 tooling.",
+        github: "https://github.com/xyztavo/chartools",
+        liveUrl: "https://chartools.lunai.monster",
+      },
     },
     {
       title: "yt-downloader",

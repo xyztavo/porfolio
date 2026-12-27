@@ -41,6 +41,7 @@ const { work } = siteConfig.pages;
               liveUrl={project.liveUrl}
               featured={project.featured}
               contributed={project.contributed}
+              related={"related" in project ? project.related : undefined}
             />
           </div>
         ))
