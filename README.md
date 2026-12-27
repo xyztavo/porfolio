@@ -1,6 +1,8 @@
-# Lunar Portfolio
+# Gustavo Luna — Portfolio
 
 A modern, minimalist portfolio website built with Astro, TailwindCSS, and TypeScript. Fully customizable through a single configuration file.
+
+**Live:** https://xyztavo.lunai.monster
 
 ## Tech Stack
 
@@ -8,6 +10,7 @@ A modern, minimalist portfolio website built with Astro, TailwindCSS, and TypeSc
 - **[TailwindCSS](https://tailwindcss.com)** - Utility-first CSS framework
 - **[TypeScript](https://www.typescriptlang.org/)** - Type-safe JavaScript
 - **[Lucide](https://lucide.dev/)** - Icon library
+- **[Cloudflare Workers](https://workers.cloudflare.com/)** - Static hosting with a custom domain
 
 ## Features
 
@@ -46,6 +49,17 @@ npm run build
 
 ```bash
 npm run preview
+```
+
+### Deploy
+
+The site is deployed to Cloudflare Workers as the `xyztavo-portfolio` worker and served at `xyztavo.lunai.monster` (configured in `wrangler.toml`).
+
+```bash
+bun run build
+npx wrangler deploy
+# or simply
+bun run deploy
 ```
 
 ## Configuration
@@ -155,9 +169,11 @@ lunar-portfolio/
 │   ├── components/      # Reusable Astro components
 │   ├── config/
 │   │   └── site.ts     # Main configuration file
+│   ├── layouts/        # Shared HTML layout (meta, OG tags, nav)
 │   ├── pages/          # Route pages
 │   └── styles/         # Global styles
 ├── astro.config.mjs    # Astro configuration
+├── wrangler.toml       # Cloudflare Workers / custom domain config
 ├── package.json
 └── tsconfig.json
 ```

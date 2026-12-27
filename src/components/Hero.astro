@@ -1,61 +1,72 @@
 ---
+import { ArrowUpRight, Sparkles, MapPin } from "@lucide/astro";
 import Button from "./ui/Button.astro";
 import { siteConfig } from "../config/site";
 ---
 
-<div class="flex flex-col gap-8 items-center justify-center ">
-  <!-- Logo (aparece por último mas fica em cima) -->
-  <div class="animate-logo">
-    <img 
-      src="./xyztavo.svg" 
-      class="w-32 md:w-40" 
-      alt="logo"
-    >
+<section class="relative flex min-h-dvh flex-col items-center justify-center px-5 py-24 pb-32 text-center">
+  <!-- Ambient glow -->
+  <div
+    class="pointer-events-none absolute left-1/2 top-1/2 -z-10 h-[36rem] w-[36rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent/20 blur-[130px] glow-pulse"
+    aria-hidden="true"
+  ></div>
+
+  <!-- Availability / location badge -->
+  <div class="animate-greeting mb-8 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-4 py-1.5 text-xs font-medium text-zinc-300 backdrop-blur-sm">
+    <span class="relative flex h-1.5 w-1.5">
+      <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-60"></span>
+      <span class="relative inline-flex h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
+    </span>
+    Open to new projects
+    <span class="text-zinc-600">·</span>
+    <MapPin size={12} class="text-zinc-500" />
+    {siteConfig.contact.location}
   </div>
-    <div class="flex flex-col items-center justify-center gap-1">
-  <!-- Hi, I am (aparece primeiro) -->
-  <p 
-    class="
-      animate-greeting
-      text-lg md:text-xl 
-      text-zinc-400 
-      text-center 
-    "
-  >
+
+  <!-- Logo -->
+  <div class="animate-logo mb-6">
+    <img src="/xyztavo.svg" alt="xyztavo" class="h-14 w-auto md:h-16" width="325" height="128" />
+  </div>
+
+  <p class="animate-greeting mb-3 font-mono text-sm tracking-widest text-accent-soft uppercase">
     {siteConfig.personal.greeting}
   </p>
 
-  <!-- Nome (aparece depois do "Hi, I am") -->
-  <h1 
-    class="
-      animate-name
-      text-6xl md:text-8xl lg:text-9xl 
-      font-bold 
-      tracking-tight
-      text-center
-      text-white
-    "
-  >
+  <h1 class="animate-name text-gradient mb-6 text-5xl font-bold tracking-tight sm:text-7xl lg:text-8xl">
     {siteConfig.personal.name}
   </h1>
-    </div>
-  <!-- Subtítulo (aparece depois do nome) -->
-  <p 
-    class="
-      animate-subtitle
-      text-base md:text-lg 
-      text-zinc-400 
-      text-center 
-     max-w-2xl
-    "
-    >
+
+  <p class="animate-subtitle mb-2 text-base text-zinc-300 sm:text-lg md:text-xl">
+    <span class="font-semibold text-white">{siteConfig.personal.role}</span>
+  </p>
+  <p class="animate-subtitle mb-10 max-w-2xl text-sm leading-relaxed text-zinc-400 sm:text-base md:text-lg">
     {siteConfig.pages.home.subtitle}
   </p>
 
-  <!-- Botão (aparece depois do subtítulo) -->
-  <div class="animate-button">
+  <div class="animate-button flex flex-wrap items-center justify-center gap-3">
     <Button href={siteConfig.pages.home.ctaLink}>
       {siteConfig.pages.home.ctaText}
+      <ArrowUpRight size={16} class="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+    </Button>
+    <Button href={siteConfig.contact.website} variant="ghost" external>
+      <Sparkles size={16} />
+      lunai.monster
     </Button>
   </div>
-</div>
+
+  <!-- Quick facts -->
+  <div class="animate-button mt-14 grid w-full max-w-2xl grid-cols-1 gap-3 sm:grid-cols-3">
+    <div class="rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-4 backdrop-blur-sm">
+      <p class="text-lg font-semibold text-white">7+</p>
+      <p class="text-xs text-zinc-400">live products under lunai.monster</p>
+    </div>
+    <div class="rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-4 backdrop-blur-sm">
+      <p class="text-lg font-semibold text-white">Go · TS · SQL</p>
+      <p class="text-xs text-zinc-400">full stack, from API to infrastructure</p>
+    </div>
+    <div class="rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-4 backdrop-blur-sm">
+      <p class="text-lg font-semibold text-white">Cloudflare</p>
+      <p class="text-xs text-zinc-400">Workers, Docker and self-hosted VPS</p>
+    </div>
+  </div>
+</section>

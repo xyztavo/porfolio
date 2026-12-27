@@ -1,6 +1,6 @@
 /**
  * Portfolio Site Configuration
- * 
+ *
  * Edit this file to customize your portfolio.
  * All content, personal info, projects, and experiences are managed here.
  */
@@ -11,18 +11,18 @@ export const siteConfig = {
     name: "Gustavo Luna",
     role: "Full Stack Developer",
     greeting: "Hi, I am",
-    profileImage: "/profile.png", // Place your image in /public
+    profileImage: "/profile.png",
     bio: [
-      "I'm Gustavo Luna, a Full Stack Developer passionate about building innovative solutions and contributing to meaningful projects. Currently based in São Paulo, Brazil.",
-      "I specialize in full-stack development with a focus on modern web technologies, creating scalable applications, and implementing efficient database solutions.",
-      "When I'm not coding, I'm exploring new technologies, contributing to open-source projects, and continuously learning to improve my craft.",
+      "I'm Gustavo Luna, a Full Stack Developer passionate about building products from end to end — APIs, infrastructure and interfaces that feel fast and polished. Currently based in São Paulo, Brazil.",
+      "Today I'm focused on Lunai, an open ecosystem of apps and tools that live under lunai.monster: an AI personal trainer, browser games, emulators and creative utilities.",
+      "When I'm not coding, I'm exploring new technologies, contributing to open-source projects and continuously sharpening my craft.",
     ],
     areasOfInterest: [
       "Full Stack Development",
       "Frontend Development (Web)",
-      "Backend Development (RESTFUL Api's)",
+      "Backend Development (RESTful APIs)",
       "Database Design (PL-SQL)",
-      "CI/CD (Github Actions)",
+      "CI/CD (GitHub Actions)",
       "Infra (VPS Hosting, Docker, Kubernetes)",
     ],
   },
@@ -32,6 +32,7 @@ export const siteConfig = {
     email: "gustavocluna81@gmail.com",
     phone: "+55 11 99331-8133",
     location: "São Paulo, SP",
+    website: "https://lunai.monster",
     linkedin: "https://linkedin.com/in/gustavocluna",
     github: "https://github.com/xyztavo",
   },
@@ -102,6 +103,7 @@ export const siteConfig = {
         { name: "Docker", icon: "https://cdn.simpleicons.org/docker/white" },
         { name: "Systemd", icon: "https://cdn.simpleicons.org/systemd/white" },
         { name: "Caddy", icon: "https://cdn.simpleicons.org/caddy/white" },
+        { name: "Cloudflare", icon: "https://cdn.simpleicons.org/cloudflare/white" },
       ],
     },
   },
@@ -110,40 +112,61 @@ export const siteConfig = {
   projects: [
     {
       title: "Lunai",
-      description: "An open-source ecosystem with tools to help with your daily life and personal and physical development. Built with Golang, Typescript, and PostgreSQL.",
-      tags: ["Golang", "TypeScript", "PostgreSQL"],
-      github: "https://github.com/lunai-monster",
+      description:
+        "AI personal trainer that builds personalized workouts and nutrition plans, tracks your progress and takes Pix payments. Web app, Android app and API.",
+      tags: ["Golang", "Next.js", "PostgreSQL", "Android", "AI"],
+      github: "https://github.com/xyztavo/lunai",
       liveUrl: "https://lunai.monster",
       featured: true,
     },
     {
-      title: "Car Ja E-commerce",
-      description: "FullStack e-commerce platform for car parts with microservices payment gateway and RAG integration.",
-      tags: ["Golang", "NextJs", "Microservices"],
-      liveUrl: "https://carja.com.br",
+      title: "Chartools",
+      description:
+        "Two-way converter between osu!mania, Quaver and Friday Night Funkin' charts, plus YouTube to MP3 tooling — right in the browser, with no upload or installation.",
+      tags: ["TypeScript", "Cloudflare Workers", "WebAssembly", "osu!mania"],
+      github: "https://github.com/xyztavo/chartools",
+      liveUrl: "https://chartools.lunai.monster",
+    },
+    {
+      title: "Quaver Web",
+      description:
+        "A browser player for Quaver .qp mapsets in 4K and 7K, with a range-enabled asset proxy running on Cloudflare Workers.",
+      tags: ["JavaScript", "Web Audio", "Cloudflare Workers"],
+      github: "https://github.com/xyztavo/quaver-web",
+      liveUrl: "https://quaver.lunai.monster",
       featured: true,
     },
     {
-      title: "Instagram Unfollowers",
-      description: "A browser-based tool to identify users who don't follow you back on Instagram. Features whitelist system, export/import functionality, and customizable timing settings.",
-      tags: ["TypeScript", "Instagram API", "React"],
-      github: "https://github.com/davidarroyo1234/InstagramUnfollowers",
-      liveUrl: "https://davidarroyo1234.github.io/InstagramUnfollowers/",
-      contributed: true,
+      title: "wosu!",
+      description:
+        "osu! in the browser — a full rhythm game experience hosted as a Cloudflare Worker.",
+      tags: ["TypeScript", "Canvas", "Rhythm Game"],
+      github: "https://github.com/xyztavo/wosu",
+      liveUrl: "https://wosu.lunai.monster",
     },
     {
-      title: "ServeCommand",
-      description: "Corporate team and task administration platform with slash commands and activity registration flow.",
-      tags: ["Drizzle", "PostgreSQL", "NextJs", "Local-First"],
-      liveUrl: "https://servecommand.com",
-      contributed: true,
+      title: "Hypno's Lullaby Reboot",
+      description:
+        "Friday Night Funkin' Poképasta reboot ported to the web with Godot and WebAssembly, running at 1080p with cross-origin isolation headers.",
+      tags: ["Godot", "WebAssembly", "Cloudflare Workers"],
+      github: "https://github.com/xyztavo/hypno-play",
+      liveUrl: "https://hypno.lunai.monster",
     },
     {
-      title: "Direção Positiva",
-      description: "Full-Stack application for driving instructors and students with Google Maps API integration.",
-      tags: ["React", "Golang", "Google Maps API"],
-      liveUrl: "https://direcaopositiva.com",
-      contributed: true,
+      title: "Minecraft Webcraft",
+      description:
+        "Minecraft running in the browser, self-hosted under the lunai.monster zone on Cloudflare Workers.",
+      tags: ["TypeScript", "WebGL", "Cloudflare Workers"],
+      github: "https://github.com/xyztavo/webcraft",
+      liveUrl: "https://mine.lunai.monster",
+    },
+    {
+      title: "NDS Web",
+      description:
+        "A Nintendo DS emulator that runs in the browser, with the chore and API served through a dedicated Cloudflare Worker.",
+      tags: ["JavaScript", "WASM", "Emulation", "Cloudflare Workers"],
+      github: "https://github.com/xyztavo/nds",
+      liveUrl: "https://nds.lunai.monster",
     },
   ],
 
@@ -155,8 +178,9 @@ export const siteConfig = {
       organization: "ServeCommand",
       location: "NY, Remote",
       period: "August 2025 - November 2025",
-      description: "Collaborated in development as a remote freelance role on the project, developed features like slash commands and a new activity registration flow. The project is focused on corporate team and task administration.",
-      tags: ["Drizzle", "PostgreSQL", "NextJs", "Local-First", "Proprietary Sync Engine"],
+      description:
+        "Collaborated in development as a remote freelance role on the project, developed features like slash commands and a new activity registration flow. The project is focused on corporate team and task administration.",
+      tags: ["Drizzle", "PostgreSQL", "Next.js", "Local-First", "Proprietary Sync Engine"],
     },
     {
       type: "work",
@@ -164,8 +188,9 @@ export const siteConfig = {
       organization: "Car Ja",
       location: "São Paulo",
       period: "Since November 2025",
-      description: "Developed a FullStack e-commerce platform focused on point-of-sale for car parts, with microservices payment gateway integration and RAG.",
-      tags: ["Golang", "NextJs"],
+      description:
+        "Developed a FullStack e-commerce platform focused on point-of-sale for car parts, with microservices payment gateway integration and RAG.",
+      tags: ["Golang", "Next.js"],
     },
     {
       type: "work",
@@ -173,8 +198,19 @@ export const siteConfig = {
       organization: "Direção Positiva",
       location: "São Paulo",
       period: "Since November 2025",
-      description: "Developed a Full-Stack application for driving instructors and students, with Google Maps API integration.",
+      description:
+        "Developed a Full-Stack application for driving instructors and students, with Google Maps API integration.",
       tags: ["React", "Golang"],
+    },
+    {
+      type: "work",
+      title: "Founder & Full Stack Developer",
+      organization: "Lunai",
+      location: "São Paulo",
+      period: "2025 - Present",
+      description:
+        "Building and operating the lunai.monster ecosystem: AI fitness product, browser games, emulators and developer tools — from backend and infrastructure to polished frontends.",
+      tags: ["Golang", "Next.js", "Cloudflare", "Docker", "PostgreSQL"],
     },
     {
       type: "education",
@@ -182,8 +218,9 @@ export const siteConfig = {
       organization: "Etec Irmã Agostina",
       location: "Autódromo Interlagos, SP",
       period: "June 2023 - December 2025",
-      description: "Studied systems analysis and development, developed full stack projects like the final graduation project (TCC) using knowledge of CI/CD, Hosting, SEO, and Web Development.",
-      tags: ["Typescript", "NestJs", "NextJs"],
+      description:
+        "Studied systems analysis and development, developed full stack projects like the final graduation project (TCC) using knowledge of CI/CD, Hosting, SEO, and Web Development.",
+      tags: ["TypeScript", "NestJS", "Next.js"],
     },
     {
       type: "education",
@@ -200,7 +237,8 @@ export const siteConfig = {
   pages: {
     home: {
       title: "Gustavo Luna",
-      subtitle: "a Full Stack Developer crafting modern web experiences",
+      subtitle:
+        "Full Stack Developer crafting fast, polished products — from APIs and infrastructure to interfaces that feel alive.",
       ctaText: "View My Work",
       ctaLink: "/work",
     },
@@ -218,7 +256,7 @@ export const siteConfig = {
     },
     work: {
       title: "My Work",
-      subtitle: "Projects I've built and contributed to",
+      subtitle: "Products I've built and shipped under lunai.monster",
       ctaText: "View My Journey",
       ctaLink: "/experiences",
     },
@@ -232,9 +270,11 @@ export const siteConfig = {
 
   // Site Metadata
   metadata: {
-    title: "Gustavo Luna - Portfolio",
-    description: "Full Stack Developer specializing in modern web technologies, scalable applications, and efficient database solutions.",
+    title: "Gustavo Luna — Full Stack Developer",
+    description:
+      "Gustavo Luna is a Full Stack Developer building Lunai and a suite of products under lunai.monster. Golang, TypeScript, PostgreSQL, Docker and Cloudflare.",
     author: "Gustavo Luna",
+    url: "https://xyztavo.lunai.monster",
   },
 };
 

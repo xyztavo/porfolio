@@ -1,44 +1,32 @@
 ---
+import BaseLayout from "../layouts/BaseLayout.astro";
 import Timeline from "../components/Timeline.astro";
-import BottomNav from "../components/BottomNav.astro";
 import Button from "../components/ui/Button.astro";
 import { siteConfig } from "../config/site";
-import "../styles/globals.css"
+
+const { experiences } = siteConfig.pages;
 ---
 
-<html lang="en" transition:animate="fade">
-  <head>
-    <meta charset="utf-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="icon" href="/favicon.ico" />
-    <meta name="viewport" content="width=device-width" />
-    <meta name="generator" content={Astro.generator} />
-    <title>Experiences - Gustavo Luna</title>
-  </head>
-  <body class="bg-background text-foreground font-inter">
-    <div id="app" class="page-transition">
-      <div class="container mx-auto px-4 py-16 max-w-6xl">
-        <!-- Header -->
-        <div class="text-center mb-16 animate-fade-in">
-          <h1 class="text-5xl md:text-7xl font-bold mb-4 glow-text">
-            {siteConfig.pages.experiences.title}
-          </h1>
-          <p class="text-xl text-zinc-400">
-            {siteConfig.pages.experiences.subtitle}
-          </p>
-        </div>
+<BaseLayout currentPage="experiences" title={`Journey — ${siteConfig.personal.name}`} description={experiences.subtitle}>
+  <div class="container mx-auto max-w-6xl px-5 py-16 pb-36 md:py-24">
+    <!-- Header -->
+    <header class="animate-fade-in mx-auto mb-16 max-w-2xl text-center">
+      <p class="mb-4 font-mono text-xs tracking-[0.25em] text-accent-soft uppercase">Timeline</p>
+      <h1 class="text-gradient mb-4 text-4xl font-bold tracking-tight md:text-6xl">
+        {experiences.title}
+      </h1>
+      <p class="text-base text-zinc-400 md:text-lg">{experiences.subtitle}</p>
+    </header>
 
-        <!-- Timeline -->
-        <Timeline />
-
-        <!-- CTA Button -->
-        <div class="mt-16 text-center mb-24 animate-fade-in">
-          <Button href={siteConfig.pages.experiences.ctaLink}>
-            {siteConfig.pages.experiences.ctaText}
-          </Button>
-        </div>
-      </div>
+    <div class="animate-fade-in">
+      <Timeline />
     </div>
-    <BottomNav currentPage="experiences" />
-  </body>
-</html>
+
+    <!-- CTA -->
+    <div class="animate-fade-in mt-20 text-center">
+      <Button href={experiences.ctaLink} variant="ghost">
+        {experiences.ctaText}
+      </Button>
+    </div>
+  </div>
+</BaseLayout>

@@ -1,0 +1,61 @@
+---
+import "../styles/globals.css";
+import BottomNav from "../components/BottomNav.astro";
+import { siteConfig } from "../config/site";
+
+interface Props {
+  title?: string;
+  description?: string;
+  currentPage?: "home" | "work" | "experiences" | "about" | "skills";
+}
+
+const {
+  title = siteConfig.metadata.title,
+  description = siteConfig.metadata.description,
+  currentPage = "home",
+} = Astro.props;
+
+const canonical = new URL(Astro.url.pathname, siteConfig.metadata.url).href;
+const ogImage = new URL(siteConfig.personal.profileImage, siteConfig.metadata.url).href;
+---
+
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+    <meta name="theme-color" content="#05050a" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content={siteConfig.metadata.author} />
+    <link rel="canonical" href={canonical} />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={siteConfig.personal.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+  </head>
+
+  <body class="bg-background text-foreground font-sans antialiased min-h-dvh">
+    <div class="page-bg" aria-hidden="true"></div>
+    <main class="relative z-10">
+      <slot />
+    </main>
+    <BottomNav currentPage={currentPage} />
+  </body>
+</html>

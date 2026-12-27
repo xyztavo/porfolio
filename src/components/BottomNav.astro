@@ -1,212 +1,84 @@
 ---
-import { Home, Briefcase, Trophy, User, Code, Github } from '@lucide/astro';
+import { Home, Briefcase, Trophy, User, Code, Github, Sparkles } from "@lucide/astro";
+import { siteConfig } from "../config/site";
 
 interface Props {
-  currentPage?: 'home' | 'work' | 'experiences' | 'about' | 'skills';
-  delayAnimation?: boolean;
+  currentPage?: "home" | "work" | "experiences" | "about" | "skills";
 }
 
-const { currentPage = 'home', delayAnimation = false } = Astro.props;
+const { currentPage = "home" } = Astro.props;
+
+const items = [
+  { href: "/", label: "Home", icon: Home, key: "home" },
+  { href: "/work", label: "Work", icon: Briefcase, key: "work" },
+  { href: "/experiences", label: "Journey", icon: Trophy, key: "experiences" },
+  { href: "/about", label: "About", icon: User, key: "about" },
+  { href: "/skills", label: "Skills", icon: Code, key: "skills" },
+] as const;
 ---
 
-<nav 
-  class={`bottom-nav fixed bottom-8 left-8 z-50 ${delayAnimation ? 'animate-bottom-nav-delayed' : 'animate-bottom-nav'}`} 
-  id="bottom-nav"
-  data-delay-animation={delayAnimation}
+<nav
+  class="fixed bottom-5 left-1/2 z-50 -translate-x-1/2 animate-fade-in"
+  aria-label="Main navigation"
 >
-  <div class="bg-zinc-900/90 backdrop-blur-xl border border-zinc-800 rounded-full px-4 py-3 shadow-2xl shadow-black/50 transition-all duration-300">
-    <ul class="flex items-center gap-4">
-      <li>
-        <a 
-          href="/" 
-          class={`flex items-center justify-center transition-all group ${currentPage === 'home' ? 'text-white' : 'text-zinc-400 hover:text-white'}`}
-          aria-label="Home"
-        >
-          <Home 
-            size={20} 
-            class={`transition-transform ${currentPage === 'home' ? 'scale-110' : 'group-hover:scale-110'}`}
-          />
-        </a>
-      </li>
+  <div
+    class="flex items-center gap-1 rounded-full border border-white/10 bg-zinc-950/80 px-2 py-2 shadow-2xl shadow-black/60 backdrop-blur-xl"
+  >
+    {
+      items.map((item) => {
+        const active = currentPage === item.key;
+        const Icon = item.icon;
+        return (
+          <a
+            href={item.href}
+            aria-label={item.label}
+            aria-current={active ? "page" : undefined}
+            class:list={[
+              "group relative flex h-10 w-10 items-center justify-center rounded-full transition-all duration-200 sm:h-11 sm:w-11",
+              active
+                ? "bg-accent/20 text-accent-soft"
+                : "text-zinc-500 hover:bg-white/5 hover:text-white",
+            ]}
+          >
+            <Icon size={19} class="transition-transform duration-200 group-hover:scale-110" />
+            <span class="pointer-events-none absolute -top-9 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-md border border-white/10 bg-zinc-900 px-2 py-1 text-[11px] font-medium text-zinc-200 opacity-0 shadow-lg transition-opacity duration-200 group-hover:opacity-100">
+              {item.label}
+            </span>
+            {active && (
+              <span class="absolute -bottom-0.5 h-1 w-1 rounded-full bg-accent-soft" aria-hidden="true" />
+            )}
+          </a>
+        );
+      })
+    }
 
-      <li class="w-px h-6 bg-zinc-800"></li>
+    <span class="mx-1 h-6 w-px bg-white/10" aria-hidden="true"></span>
 
-      <li>
-        <a 
-          href="/work" 
-          class={`flex items-center justify-center transition-all group ${currentPage === 'work' ? 'text-white' : 'text-zinc-400 hover:text-white'}`}
-          aria-label="Work"
-        >
-          <Briefcase 
-            size={20} 
-            class={`transition-transform ${currentPage === 'work' ? 'scale-110' : 'group-hover:scale-110'}`}
-          />
-        </a>
-      </li>
+    <a
+      href={siteConfig.contact.website}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="lunai.monster"
+      class="group relative flex h-10 items-center gap-1.5 rounded-full bg-accent/15 px-3 text-accent-soft transition-all duration-200 hover:bg-accent hover:text-white sm:h-11 sm:px-4"
+    >
+      <Sparkles size={17} />
+      <span class="hidden text-xs font-semibold tracking-wide sm:inline">lunai.monster</span>
+      <span class="pointer-events-none absolute -top-9 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-md border border-white/10 bg-zinc-900 px-2 py-1 text-[11px] font-medium text-zinc-200 opacity-0 shadow-lg transition-opacity duration-200 group-hover:opacity-100 sm:hidden">
+        lunai.monster
+      </span>
+    </a>
 
-      <li class="w-px h-6 bg-zinc-800"></li>
-
-      <li>
-        <a 
-          href="/experiences" 
-          class={`flex items-center justify-center transition-all group ${currentPage === 'experiences' ? 'text-white' : 'text-zinc-400 hover:text-white'}`}
-          aria-label="Experiences"
-        >
-          <Trophy 
-            size={20} 
-            class={`transition-transform ${currentPage === 'experiences' ? 'scale-110' : 'group-hover:scale-110'}`}
-          />
-        </a>
-      </li>
-
-      <li class="w-px h-6 bg-zinc-800"></li>
-
-      <li>
-        <a 
-          href="/about" 
-          class={`flex items-center justify-center transition-all group ${currentPage === 'about' ? 'text-white' : 'text-zinc-400 hover:text-white'}`}
-          aria-label="About"
-        >
-          <User 
-            size={20} 
-            class={`transition-transform ${currentPage === 'about' ? 'scale-110' : 'group-hover:scale-110'}`}
-          />
-        </a>
-      </li>
-
-      <li class="w-px h-6 bg-zinc-800"></li>
-
-      <li>
-        <a 
-          href="/skills" 
-          class={`flex items-center justify-center transition-all group ${currentPage === 'skills' ? 'text-white' : 'text-zinc-400 hover:text-white'}`}
-          aria-label="Skills"
-        >
-          <Code 
-            size={20} 
-            class={`transition-transform ${currentPage === 'skills' ? 'scale-110' : 'group-hover:scale-110'}`}
-          />
-        </a>
-      </li>
-
-      <li class="w-px h-6 bg-zinc-800"></li>
-
-      <li>
-        <a 
-          href="https://github.com/xyztavo" 
-          target="_blank"
-          rel="noopener noreferrer"
-          class="flex items-center justify-center transition-all group text-zinc-400 hover:text-white"
-          aria-label="GitHub"
-        >
-          <Github 
-            size={20} 
-            class="transition-transform group-hover:scale-110"
-          />
-        </a>
-      </li>
-    </ul>
+    <a
+      href={siteConfig.contact.github}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="GitHub"
+      class="group relative flex h-10 w-10 items-center justify-center rounded-full text-zinc-500 transition-all duration-200 hover:bg-white/5 hover:text-white sm:h-11 sm:w-11"
+    >
+      <Github size={19} class="transition-transform duration-200 group-hover:scale-110" />
+      <span class="pointer-events-none absolute -top-9 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-md border border-white/10 bg-zinc-900 px-2 py-1 text-[11px] font-medium text-zinc-200 opacity-0 shadow-lg transition-opacity duration-200 group-hover:opacity-100">
+        GitHub
+      </span>
+    </a>
   </div>
 </nav>
-
-<script>
-  const nav = document.getElementById('bottom-nav');
-  const hasDelay = nav?.getAttribute('data-delay-animation') === 'true';
-  let animationComplete = !hasDelay;
-  
-  // If delayed animation, wait for it to complete
-  if (hasDelay && nav) {
-    setTimeout(() => {
-      animationComplete = true;
-      // Remove animation class and add transition class
-      nav.classList.remove('animate-bottom-nav-delayed');
-      nav.classList.add('nav-interactive');
-      // Set initial state after animation
-      nav.style.opacity = '0.3';
-      nav.style.transform = 'translateY(10px)';
-      enableProximityEffect();
-    }, 4600); // 4s delay + 0.6s animation
-  } else if (nav) {
-    nav.classList.add('nav-interactive');
-    enableProximityEffect();
-  }
-
-  function enableProximityEffect() {
-    if (!nav) return;
-
-    if (window.innerWidth >= 768) {
-      // Desktop: show on mouse proximity
-      document.addEventListener('mousemove', (e) => {
-        if (!animationComplete) return;
-
-        const navRect = nav.getBoundingClientRect();
-        const distance = Math.sqrt(
-          Math.pow(e.clientX - (navRect.left + navRect.width / 2), 2) +
-          Math.pow(e.clientY - (navRect.top + navRect.height / 2), 2)
-        );
-        
-        // Reveal if mouse is within 200px
-        if (distance < 200) {
-          nav.style.opacity = '1';
-          nav.style.transform = 'translateY(0)';
-        } else {
-          nav.style.opacity = '0.3';
-          nav.style.transform = 'translateY(10px)';
-        }
-      });
-    } else {
-      // Mobile: always visible after animation
-      if (animationComplete) {
-        nav.style.opacity = '1';
-        nav.style.transform = 'translateY(0)';
-      }
-    }
-  }
-</script>
-
-<style>
-  .animate-bottom-nav {
-    opacity: 0.3;
-  }
-
-  .animate-bottom-nav-delayed {
-    opacity: 0;
-    animation: fadeInNav 0.6s ease-out 4s forwards;
-  }
-
-  .nav-interactive {
-    transition: opacity 0.3s ease, transform 0.3s ease;
-  }
-
-  @keyframes fadeInNav {
-    from {
-      opacity: 0;
-      transform: translateY(20px);
-    }
-    to {
-      opacity: 0.3;
-      transform: translateY(10px);
-    }
-  }
-
-  @media (max-width: 767px) {
-    .animate-bottom-nav {
-      opacity: 1;
-    }
-    
-    .animate-bottom-nav-delayed {
-      animation: fadeInNavMobile 0.6s ease-out 4s forwards;
-    }
-
-    @keyframes fadeInNavMobile {
-      from {
-        opacity: 0;
-        transform: translateY(20px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-  }
-</style>

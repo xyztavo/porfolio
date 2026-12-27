@@ -1,0 +1,11 @@
+name = "xyztavo-portfolio"
+compatibility_date = "2026-12-27"
+workers_dev = true
+preview_urls = false
+
+routes = [
+  { pattern = "xyztavo.lunai.monster", custom_domain = true }
+]
+
+[assets]
+directory = "./dist"

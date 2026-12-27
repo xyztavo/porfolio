@@ -1,90 +1,58 @@
 ---
+import BaseLayout from "../layouts/BaseLayout.astro";
 import ProjectCard from "../components/ProjectCard.astro";
 import Button from "../components/ui/Button.astro";
-import BottomNav from "../components/BottomNav.astro";
 import { siteConfig } from "../config/site";
-import "../styles/globals.css"
+import { ArrowUpRight } from "@lucide/astro";
+
+const { work } = siteConfig.pages;
 ---
 
-<html lang="en" transition:animate="fade">
-  <head>
-    <meta charset="utf-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="icon" href="/favicon.ico" />
-    <meta name="viewport" content="width=device-width" />
-    <meta name="generator" content={Astro.generator} />
-    <link rel="stylesheet" href="/src/styles/globals.css" />
-    <title>Work - Gustavo Luna</title>
-  </head>
-  <body class="bg-background text-foreground font-inter">
-    <div id="app">
-      <div class="container mx-auto px-4 py-16 max-w-7xl">
-        <!-- Header -->
-        <div class="text-center mb-16 animate-fade-in">
-          <h1 class="text-5xl md:text-7xl font-bold mb-4 glow-text">
-            {siteConfig.pages.work.title}
-          </h1>
-          <p class="text-xl text-zinc-400 mb-8">
-            {siteConfig.pages.work.subtitle}
-          </p>
-          <a 
-            href={siteConfig.contact.github}
-            target="_blank" 
-            class="inline-flex items-center gap-2 text-zinc-400 hover:text-white transition-colors"
-          >
-            View full GitHub profile →
-          </a>
-        </div>
+<BaseLayout currentPage="work" title={`Work — ${siteConfig.personal.name}`} description={work.subtitle}>
+  <div class="container mx-auto max-w-6xl px-5 py-16 pb-36 md:py-24">
+    <!-- Header -->
+    <header class="animate-fade-in mx-auto mb-14 max-w-2xl text-center">
+      <p class="mb-4 font-mono text-xs tracking-[0.25em] text-accent-soft uppercase">Portfolio</p>
+      <h1 class="text-gradient mb-4 text-4xl font-bold tracking-tight md:text-6xl">
+        {work.title}
+      </h1>
+      <p class="text-base text-zinc-400 md:text-lg">{work.subtitle}</p>
+      <a
+        href={siteConfig.contact.website}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="mt-6 inline-flex items-center gap-1.5 text-sm text-accent-soft transition-colors hover:text-white"
+      >
+        Explore the whole ecosystem at lunai.monster
+        <ArrowUpRight size={15} />
+      </a>
+    </header>
 
-        <!-- Projects Grid -->
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-16">
-          {siteConfig.projects.map((project, index) => (
-            <div 
-              class="animate-project-card"
-              style={`animation-delay: ${index * 0.1}s`}
-            >
-              <ProjectCard 
-                name={project.title}
-                description={project.description}
-                technologies={project.tags}
-                githubUrl={project.github}
-                liveUrl={project.liveUrl}
-                featured={project.featured}
-                contributed={project.contributed}
-              />
-            </div>
-          ))}
-        </div>
-
-        <!-- CTA to Experiences -->
-        <div class="text-center animate-fade-in mt-20 mb-24">
-          <p class="text-zinc-400 mb-6 text-lg">
-            Want to know more about my journey?
-          </p>
-          <Button href={siteConfig.pages.work.ctaLink}>
-            {siteConfig.pages.work.ctaText}
-          </Button>
-        </div>
-      </div>
+    <!-- Projects grid -->
+    <div class="grid grid-cols-1 gap-5 md:grid-cols-2">
+      {
+        siteConfig.projects.map((project, index) => (
+          <div class="animate-fade-in" style={`animation-delay: ${index * 0.07}s`}>
+            <ProjectCard
+              name={project.title}
+              description={project.description}
+              technologies={project.tags}
+              githubUrl={project.github}
+              liveUrl={project.liveUrl}
+              featured={project.featured}
+              contributed={project.contributed}
+            />
+          </div>
+        ))
+      }
     </div>
-    <BottomNav currentPage="work" />
-  </body>
-</html>
 
-<style>
-  .animate-project-card {
-    opacity: 0;
-    animation: fadeSlideUp 0.6s ease-out forwards;
-  }
-
-  @keyframes fadeSlideUp {
-    from {
-      opacity: 0;
-      transform: translateY(30px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-</style>
+    <!-- CTA -->
+    <div class="animate-fade-in mt-20 text-center">
+      <p class="mb-5 text-zinc-400">Want to know more about my journey?</p>
+      <Button href={work.ctaLink} variant="ghost">
+        {work.ctaText}
+      </Button>
+    </div>
+  </div>
+</BaseLayout>

@@ -1,127 +1,123 @@
 ---
-import BottomNav from "../components/BottomNav.astro";
+import BaseLayout from "../layouts/BaseLayout.astro";
 import Button from "../components/ui/Button.astro";
-import { MapPin, Mail, Phone, Linkedin } from '@lucide/astro';
+import { MapPin, Mail, Phone, Linkedin, Globe } from "@lucide/astro";
 import { siteConfig } from "../config/site";
-import "../styles/globals.css"
+
+const { about } = siteConfig.pages;
+const contact = siteConfig.contact;
 ---
 
-<html lang="en" transition:animate="fade">
-  <head>
-    <meta charset="utf-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="icon" href="/favicon.ico" />
-    <meta name="viewport" content="width=device-width" />
-    <meta name="generator" content={Astro.generator} />
-    <title>About - Gustavo Luna</title>
-  </head>
-  <body class="bg-background text-foreground font-inter">
-    <div id="app">
-      <div class="container mx-auto px-4 py-16 max-w-5xl">
-        <!-- Header -->
-        <div class="text-center mb-16 animate-fade-in">
-          <h1 class="text-5xl md:text-7xl font-bold mb-4 glow-text">
-            {siteConfig.pages.about.title}
-          </h1>
-          <p class="text-xl text-zinc-400">
-            {siteConfig.pages.about.subtitle}
-          </p>
+<BaseLayout currentPage="about" title={`About — ${siteConfig.personal.name}`} description={about.subtitle}>
+  <div class="container mx-auto max-w-5xl px-5 py-16 pb-36 md:py-24">
+    <!-- Header -->
+    <header class="animate-fade-in mx-auto mb-14 max-w-2xl text-center">
+      <p class="mb-4 font-mono text-xs tracking-[0.25em] text-accent-soft uppercase">Who I am</p>
+      <h1 class="text-gradient mb-4 text-4xl font-bold tracking-tight md:text-6xl">
+        {about.title}
+      </h1>
+      <p class="text-base text-zinc-400 md:text-lg">{about.subtitle}</p>
+    </header>
+
+    <div class="grid gap-6 md:grid-cols-3">
+      <!-- Profile image -->
+      <div class="animate-fade-in md:col-span-1">
+        <div class="relative overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03] p-1.5">
+          <div class="absolute inset-0 -z-10 bg-gradient-to-br from-accent/25 to-transparent"></div>
+          <img
+            src={siteConfig.personal.profileImage}
+            alt={`${siteConfig.personal.name} portrait`}
+            class="aspect-square w-full rounded-xl object-cover"
+            width="334"
+            height="299"
+            loading="lazy"
+          />
         </div>
 
-        <!-- Content Grid -->
-        <div class="grid md:grid-cols-3 gap-8">
-          <!-- Profile Image -->
-          <div class="md:col-span-1 animate-fade-in">
-            <div class="aspect-square bg-zinc-900/50 border border-zinc-800 rounded-lg overflow-hidden hover:border-zinc-600 transition-all">
-              <img 
-                src={siteConfig.personal.profileImage}
-                alt={`${siteConfig.personal.name} Profile`}
-                class="w-full h-full object-cover"
-              />
-            </div>
+        <!-- Languages -->
+        <div class="mt-6 rounded-2xl border border-white/10 bg-white/[0.025] p-5">
+          <h2 class="mb-4 text-sm font-bold uppercase tracking-wider text-zinc-300">Languages</h2>
+          <div class="space-y-3">
+            {siteConfig.languages.map((lang) => (
+              <div class="flex items-center justify-between gap-3 text-sm">
+                <span class="text-zinc-200">{lang.name}</span>
+                <span class="font-mono text-[11px] text-zinc-500">{lang.level}</span>
+              </div>
+            ))}
           </div>
+        </div>
+      </div>
 
-          <!-- Bio & Info -->
-          <div class="md:col-span-2 space-y-6">
-            <!-- Bio -->
-            <div class="bg-zinc-900/50 border border-zinc-800 rounded-lg p-6 hover:border-zinc-600 transition-all animate-fade-in">
-              <h2 class="text-2xl font-bold text-white mb-4">Hello!</h2>
-              <div class="text-zinc-400 space-y-3 leading-relaxed">
-                {siteConfig.personal.bio.map((paragraph) => (
-                  <p>{paragraph}</p>
-                ))}
-              </div>
-            </div>
-
-            <!-- Areas of Interest -->
-            <div class="bg-zinc-900/50 border border-zinc-800 rounded-lg p-6 hover:border-zinc-600 transition-all animate-fade-in">
-              <h3 class="text-xl font-bold text-white mb-4">Areas of Interest</h3>
-              <div class="flex flex-wrap gap-2">
-                {siteConfig.personal.areasOfInterest.map((area) => (
-                  <span class="px-3 py-1.5 bg-zinc-800 text-zinc-300 rounded-full text-sm border border-zinc-700">
-                    {area}
-                  </span>
-                ))}
-              </div>
-            </div>
-
-            <!-- Contact Info -->
-            <div class="bg-zinc-900/50 border border-zinc-800 rounded-lg p-6 hover:border-zinc-600 transition-all animate-fade-in">
-              <h3 class="text-xl font-bold text-white mb-4">Contact Information</h3>
-              <div class="space-y-3">
-                <div class="flex items-center gap-3 text-zinc-400">
-                  <MapPin size={18} class="text-zinc-500" />
-                  <span>{siteConfig.contact.location}</span>
-                </div>
-                <div class="flex items-center gap-3 text-zinc-400">
-                  <Phone size={18} class="text-zinc-500" />
-                  <a href={`tel:${siteConfig.contact.phone.replace(/\s/g, '')}`} class="hover:text-white transition-colors">
-                    {siteConfig.contact.phone}
-                  </a>
-                </div>
-                <div class="flex items-center gap-3 text-zinc-400">
-                  <Mail size={18} class="text-zinc-500" />
-                  <a href={`mailto:${siteConfig.contact.email}`} class="hover:text-white transition-colors">
-                    {siteConfig.contact.email}
-                  </a>
-                </div>
-                <div class="flex items-center gap-3 text-zinc-400">
-                  <Linkedin size={18} class="text-zinc-500" />
-                  <a 
-                    href={siteConfig.contact.linkedin}
-                    target="_blank" 
-                    rel="noopener noreferrer"
-                    class="hover:text-white transition-colors"
-                  >
-                    {siteConfig.contact.linkedin.replace('https://', '')}
-                  </a>
-                </div>
-              </div>
-            </div>
-
-            <!-- Languages -->
-            <div class="bg-zinc-900/50 border border-zinc-800 rounded-lg p-6 hover:border-zinc-600 transition-all animate-fade-in">
-              <h3 class="text-xl font-bold text-white mb-4">Languages</h3>
-              <div class="space-y-2">
-                {siteConfig.languages.map((lang) => (
-                  <div class="flex justify-between items-center">
-                    <span class="text-zinc-300">{lang.name}</span>
-                    <span class="text-zinc-500 text-sm">{lang.level}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
+      <!-- Content -->
+      <div class="space-y-6 md:col-span-2">
+        <!-- Bio -->
+        <div class="animate-fade-in-delayed rounded-2xl border border-white/10 bg-white/[0.025] p-6">
+          <h2 class="mb-4 text-xl font-bold text-white">Hello!</h2>
+          <div class="space-y-3 text-sm leading-relaxed text-zinc-400 md:text-base">
+            {siteConfig.personal.bio.map((paragraph) => <p>{paragraph}</p>)}
           </div>
         </div>
 
-        <!-- CTA Button -->
-        <div class="mt-16 mb-24 text-center animate-fade-in">
-          <Button href={siteConfig.pages.about.ctaLink}>
-            {siteConfig.pages.about.ctaText}
-          </Button>
+        <!-- Areas of interest -->
+        <div class="animate-fade-in-delayed rounded-2xl border border-white/10 bg-white/[0.025] p-6">
+          <h2 class="mb-4 text-xl font-bold text-white">Areas of Interest</h2>
+          <div class="flex flex-wrap gap-2">
+            {siteConfig.personal.areasOfInterest.map((area) => (
+              <span class="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1.5 text-xs text-zinc-300">
+                {area}
+              </span>
+            ))}
+          </div>
+        </div>
+
+        <!-- Contact -->
+        <div class="animate-fade-in-delayed rounded-2xl border border-white/10 bg-white/[0.025] p-6">
+          <h2 class="mb-4 text-xl font-bold text-white">Contact Information</h2>
+          <div class="grid gap-4 sm:grid-cols-2">
+            <a
+              href={contact.website}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="flex items-center gap-3 rounded-xl border border-accent/25 bg-accent/10 p-3 text-sm text-zinc-200 transition-all hover:border-accent/60 hover:bg-accent/20"
+            >
+              <Globe size={17} class="shrink-0 text-accent-soft" />
+              <span class="truncate">lunai.monster</span>
+            </a>
+            <div class="flex items-center gap-3 rounded-xl border border-white/10 bg-white/[0.02] p-3 text-sm text-zinc-300">
+              <MapPin size={17} class="shrink-0 text-zinc-500" />
+              <span>{contact.location}</span>
+            </div>
+            <a
+              href={`tel:${contact.phone.replace(/\s/g, "")}`}
+              class="flex items-center gap-3 rounded-xl border border-white/10 bg-white/[0.02] p-3 text-sm text-zinc-300 transition-colors hover:border-white/25 hover:text-white"
+            >
+              <Phone size={17} class="shrink-0 text-zinc-500" />
+              <span>{contact.phone}</span>
+            </a>
+            <a
+              href={`mailto:${contact.email}`}
+              class="flex items-center gap-3 rounded-xl border border-white/10 bg-white/[0.02] p-3 text-sm text-zinc-300 transition-colors hover:border-white/25 hover:text-white"
+            >
+              <Mail size={17} class="shrink-0 text-zinc-500" />
+              <span class="truncate">{contact.email}</span>
+            </a>
+            <a
+              href={contact.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="flex items-center gap-3 rounded-xl border border-white/10 bg-white/[0.02] p-3 text-sm text-zinc-300 transition-colors hover:border-white/25 hover:text-white sm:col-span-2"
+            >
+              <Linkedin size={17} class="shrink-0 text-zinc-500" />
+              <span class="truncate">{contact.linkedin.replace("https://", "")}</span>
+            </a>
+          </div>
         </div>
       </div>
     </div>
-    <BottomNav currentPage="about" />
-  </body>
-</html>
+
+    <!-- CTA -->
+    <div class="animate-fade-in mt-16 text-center">
+      <Button href={about.ctaLink} variant="ghost">{about.ctaText}</Button>
+    </div>
+  </div>
+</BaseLayout>
